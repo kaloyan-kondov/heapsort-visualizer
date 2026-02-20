@@ -1,0 +1,259 @@
+$color-primary: rgb(100, 100, 255);
+$color-primary-hover: rgb(80, 80, 235);
+$color-primary-active: rgb(120, 120, 255);
+$color-secondary: rgb(90, 90, 140);
+$color-secondary-hover: rgb(70, 70, 120);
+$color-secondary-active: rgb(110, 110, 160);
+$color-success: rgb(0, 150, 0);
+$color-success-hover: rgb(0, 130, 0);
+$color-success-active: rgb(0, 170, 0);
+$color-text-gray: #666;
+$color-bg-light: #f8f9fa;
+$color-border: #dee2e6;
+$color-slider-bg: #ddd;
+
+$border-radius-sm: 6px;
+$border-radius-md: 8px;
+$border-radius-slider: 4px;
+
+$box-shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.2);
+$transition-default: all 0.2s ease;
+
+$font-mono: "Courier New", monospace;
+
+@mixin button-state($bg, $bg-hover, $bg-active) {
+  background: $bg;
+  color: white;
+
+  &:hover {
+    background: $bg-hover;
+    box-shadow: $box-shadow-hover;
+  }
+
+  &:active {
+    background: $bg-active;
+    box-shadow: $box-shadow-hover;
+  }
+}
+
+@mixin flex-column($gap: 1rem) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: black;
+  cursor: pointer;
+}
+
+.random {
+  @include flex-center;
+  font-weight: bold;
+
+  &__container {
+    @include flex-column(2rem);
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+  }
+
+  &__title {
+    margin: 0;
+    text-align: center;
+  }
+
+  &__form {
+    @include flex-column(2rem);
+    width: 100%;
+  }
+
+  &__form-group-input {
+    @include flex-column(1rem);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__form-group-radio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  &__value {
+    font-size: 1.2rem;
+  }
+
+  &__slider {
+    width: 100%;
+    max-width: 400px;
+    height: 8px;
+    background: $color-slider-bg;
+    border-radius: $border-radius-slider;
+    cursor: pointer;
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      @include slider-thumb;
+    }
+
+    &::-moz-range-thumb {
+      @include slider-thumb;
+      border: none;
+    }
+  }
+
+  &__range-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px;
+    font-size: 0.9rem;
+  }
+
+  &__radio-group {
+    display: flex;
+    gap: 2rem;
+  }
+
+  &__radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  &__radio {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: $color-primary;
+  }
+
+  &__button-group {
+    @include flex-column(1rem);
+    align-items: center;
+  }
+
+  &__button {
+    @include flex-center;
+    gap: 0.75rem;
+    min-width: 200px;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: $border-radius-md;
+    font-size: large;
+    font-weight: bold;
+    cursor: pointer;
+    transition: $transition-default;
+
+    &--generate {
+      @include button-state(
+        $color-success,
+        $color-success-hover,
+        $color-success-active
+      );
+    }
+
+    &--back {
+      @include button-state(
+        $color-secondary,
+        $color-secondary-hover,
+        $color-secondary-active
+      );
+    }
+
+    &--start {
+      @include button-state(
+        $color-primary,
+        $color-primary-hover,
+        $color-primary-active
+      );
+    }
+  }
+
+  &__result {
+    @include flex-column(1rem);
+    padding: 1.5rem;
+    margin-top: 1rem;
+    background: $color-bg-light;
+    border: 2px solid $color-border;
+    border-radius: $border-radius-md;
+    animation: slideDown 0.4s ease-out;
+  }
+
+  &__result-title {
+    margin: 0;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  &__array {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    background: white;
+    border-radius: $border-radius-sm;
+    font-family: $font-mono;
+    line-height: 1;
+  }
+
+  &__array-bracket {
+    font-size: 1.5rem;
+    color: $color-text-gray;
+    line-height: 1;
+  }
+
+  &__array-item {
+    color: $color-primary;
+    font-size: large;
+    line-height: 1;
+  }
+
+  &__array-comma {
+    color: $color-text-gray;
+    line-height: 1;
+  }
+
+  &__start {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+    max-height: 0;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 1000px;
+  }
+}

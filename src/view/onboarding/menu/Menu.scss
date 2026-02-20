@@ -1,0 +1,82 @@
+$color-menu: rgb(100, 100, 100);
+$color-menu-hover: rgb(80, 80, 80);
+$color-menu-active: rgb(120, 120, 120);
+$color-text-gray: #666;
+
+$border-radius-sm: 6px;
+$border-radius-md: 8px;
+
+$box-shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.2);
+$transition-default: all 0.2s ease;
+
+@mixin flex-center-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin button-state($bg, $bg-hover, $bg-active) {
+  background: $bg;
+  color: white;
+
+  &:hover {
+    background: $bg-hover;
+    box-shadow: $box-shadow-hover;
+  }
+
+  &:active {
+    background: $bg-active;
+    box-shadow: $box-shadow-hover;
+  }
+}
+
+.menu {
+  &__container {
+    @include flex-center-column;
+    gap: 1rem;
+  }
+
+  &__menu {
+    display: flex;
+    justify-content: center;
+    column-gap: 2rem;
+  }
+
+  &__menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 250px;
+    height: 150px;
+    border: 0;
+    border-radius: $border-radius-md;
+    font-size: large;
+    font-weight: bold;
+    cursor: pointer;
+    transition: $transition-default;
+
+    @include button-state($color-menu, $color-menu-hover, $color-menu-active);
+  }
+
+  &__menu-description {
+    font-size: small;
+  }
+
+  &__home-button-container {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu {
+    &__menu {
+      flex-direction: column;
+      row-gap: 1rem;
+    }
+
+    &__menu-button {
+      width: 100%;
+    }
+  }
+}

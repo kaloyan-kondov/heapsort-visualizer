@@ -1,0 +1,30 @@
+:root {
+  --spacing-lg: 2rem;
+  --animation-duration: 0.5s;
+  --animation-easing: cubic-bezier(0.25, 1, 0.4, 1);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  text-align: center;
+  overflow: hidden;
+}
+
+.view-transition {
+  animation: fancyIn var(--animation-duration) var(--animation-easing) forwards;
+  transform-origin: center;
+}
+
+@keyframes fancyIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
